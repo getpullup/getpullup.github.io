@@ -42,18 +42,6 @@ h2 {
   margin: 36px 0 8px;
 }
 .meta { color: var(--grey); font-size: 14px; margin: 0 0 24px; }
-.lang {
-  display: inline-block;
-  margin: 48px 0 0;
-  padding: 4px 10px;
-  background: var(--yellow);
-  color: var(--black);
-  font-weight: 900;
-  font-style: italic;
-  font-size: 13px;
-  text-transform: uppercase;
-}
-hr { border: 0; border-top: 1px solid var(--line); margin: 56px 0 0; }
 .links { list-style: none; padding: 0; margin: 32px 0 0; }
 .links li { border-top: 1px solid var(--line); }
 .links li:last-child { border-bottom: 1px solid var(--line); }
