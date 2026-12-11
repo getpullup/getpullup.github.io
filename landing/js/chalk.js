@@ -3,6 +3,7 @@
 import { lerp, clamp, smooth, easeInOut, easeOut, range, rng, sprite, rgba, pathCapsule, makeCanvas, fitCanvas, TAU } from './math.js';
 import { P } from './palette.js';
 import { Rim } from './rim.js';
+import { Hands3D } from './hands3d.js';
 
 const CLAP = 0.6;
 
@@ -56,6 +57,7 @@ export class ChalkScene {
     this.C = makeCanvas();
     this.Rz = makeCanvas();
     this.rim = new Rim();
+    this.hands3d = new Hands3D();
   }
 
   layout(W, H) {
@@ -68,9 +70,12 @@ export class ChalkScene {
     return { U, cx, bowlY, rx, ry, clapY: portrait ? H * 0.4 : H * 0.36, portrait };
   }
 
-  draw(ctx, glow, W, H, t, time) {
+  // flush() puts what was painted on the glow layer onto the picture and hands back a clean
+  // glow layer. With it, and a GPU, the bowl and the hands are drawn in 3D.
+  draw(ctx, glow, W, H, t, time, flush) {
     fitCanvas(this.C, W / 3, H / 3);
     fitCanvas(this.Rz, W / 4, H / 4);
+    if (flush && this.hands3d.ok) return this.draw3D(ctx, glow, W, H, t, flush);
     const L = this.layout(W, H);
     const { U, cx, bowlY, rx, ry } = L;
 
@@ -84,24 +89,7 @@ export class ChalkScene {
     ctx.scale(zoom, zoom);
     ctx.translate(-cx, -bowlY * 0.7);
 
-    // Light from above: a soft beam falling on the bowl.
-    const src = { x: cx + U * 0.18, y: -U * 0.5 };
-    const beamG = glow.createLinearGradient(0, 0, 0, bowlY);
-    beamG.addColorStop(0, rgba(P.emberHot, 0.26));
-    beamG.addColorStop(1, rgba(P.ember, 0.1));
-    glow.fillStyle = beamG;
-    glow.beginPath();
-    glow.moveTo(src.x - U * 0.05, src.y);
-    glow.lineTo(src.x + U * 0.05, src.y);
-    glow.lineTo(cx + rx * 1.15, bowlY);
-    glow.lineTo(cx - rx * 1.15, bowlY);
-    glow.closePath();
-    glow.fill();
-    const pool = glow.createRadialGradient(cx, bowlY + ry * 0.6, 0, cx, bowlY + ry * 0.6, rx * 1.8);
-    pool.addColorStop(0, rgba(P.ember, 0.35));
-    pool.addColorStop(1, rgba(P.ember, 0));
-    glow.fillStyle = pool;
-    glow.fillRect(0, 0, W, H);
+    this.drawBeam(glow, L, W, H, 1);
 
     // Bowl: inner wall, chalk heap.
     ctx.beginPath();
@@ -171,6 +159,57 @@ export class ChalkScene {
     ctx.restore();
 
     // Explosion on top of everything, not zoomed (it already grows).
+    this.drawCloud(ctx, glow, W, H, L, t);
+  }
+
+  // Light from above: a soft beam falling on the bowl.
+  drawBeam(glow, L, W, H, power) {
+    const { U, cx, bowlY, rx, ry } = L;
+    const src = { x: cx + U * 0.18, y: -U * 0.5 };
+    const beamG = glow.createLinearGradient(0, 0, 0, bowlY);
+    beamG.addColorStop(0, rgba(P.emberHot, 0.26 * power));
+    beamG.addColorStop(1, rgba(P.ember, 0.1 * power));
+    glow.fillStyle = beamG;
+    glow.beginPath();
+    glow.moveTo(src.x - U * 0.05, src.y);
+    glow.lineTo(src.x + U * 0.05, src.y);
+    glow.lineTo(cx + rx * 1.15, bowlY);
+    glow.lineTo(cx - rx * 1.15, bowlY);
+    glow.closePath();
+    glow.fill();
+    const pool = glow.createRadialGradient(cx, bowlY + ry * 0.6, 0, cx, bowlY + ry * 0.6, rx * 1.8);
+    pool.addColorStop(0, rgba(P.ember, 0.35 * power));
+    pool.addColorStop(1, rgba(P.ember, 0));
+    glow.fillStyle = pool;
+    glow.fillRect(0, 0, W, H);
+  }
+
+  // The same scene with the bowl, the chalk and the hands rendered in 3D. The beam goes
+  // behind them so it does not wash out their shading; the puffs and the cloud stay on top.
+  draw3D(ctx, glow, W, H, t, flush) {
+    const h3 = this.hands3d;
+    const L = h3.layout(W, H, t);
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, W, H);
+    this.drawBeam(glow, L, W, H, 1);
+    glow = flush();
+    const fade = 1 - range(t, CLAP + 0.02, CLAP + 0.12);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    // While the hands dissolve in the cloud two pictures are needed: each gets half the pixels.
+    const share = fade > 0 && fade < 1 ? 0.5 : 1;
+    if (fade < 1) ctx.drawImage(h3.render(W, H, t, false, share), 0, 0, W, H);
+    if (fade > 0) {
+      ctx.globalAlpha = fade;
+      ctx.drawImage(h3.render(W, H, t, true, share), 0, 0, W, H);
+      ctx.globalAlpha = 1;
+    }
+    // Bright chalk blooms a little, and a thin veil of the beam hangs in front.
+    glow.globalAlpha = 0.07;
+    glow.drawImage(h3.render(W, H, t, fade > 0.5, share), 0, 0, W, H);
+    glow.globalAlpha = 1;
+    this.drawBeam(glow, L, W, H, 0.1);
+    this.drawDipPuff(ctx, L, t, L.sY);
     this.drawCloud(ctx, glow, W, H, L, t);
   }
 

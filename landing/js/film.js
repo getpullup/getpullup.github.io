@@ -125,7 +125,10 @@ export class Film {
   // 2. Chalk close-up.
   chalk(ctx, t, time) {
     const g = this.glowCtx();
-    this.chalkScene.draw(ctx, g, this.W, this.H, t, time);
+    this.chalkScene.draw(ctx, g, this.W, this.H, t, time, () => {
+      this.flushGlow(ctx, 0.9);
+      return this.glowCtx();
+    });
     this.flushGlow(ctx, 0.9);
   }
 
