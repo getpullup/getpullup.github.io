@@ -184,7 +184,7 @@ export class Film {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(this.Bg, 0, 0, this.W, this.H);
-    this.flushGlow(ctx, 0.6);
+    this.flushGlow(ctx, 0.42);
     void bs;
 
     // Bokeh: the neon and the windows become discs.

@@ -11,13 +11,14 @@ function mixHex(a, b, t) {
   return '#' + ca.map((v, i) => Math.round(v + (cb[i] - v) * t).toString(16).padStart(2, '0')).join('');
 }
 
-const ember = read('--ember', '#ff5a14');
+const ember = read('--ember', '#ffd400');
 
 export const P = {
   ember,
   emberHot: mixHex(ember, '#ffffff', 0.5),
   emberCore: mixHex(ember, '#ffffff', 0.86),
-  emberDeep: mixHex(ember, '#000000', 0.55),
+  // Falloff of the light: towards warm brown, so a yellow accent never turns olive.
+  emberDeep: mixHex(ember, '#5a2a00', 0.6),
   chalk: read('--chalk', '#eeebe4'),
   steel: read('--steel', '#8a98a6'),
   steelDark: '#1b2026',

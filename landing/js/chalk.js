@@ -370,7 +370,7 @@ export class ChalkScene {
     z.drawImage(this.C, 0, 0, this.Rz.width, this.Rz.height);
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    ctx.globalAlpha = 0.85 * (1 - 0.3 * T);
+    ctx.globalAlpha = 0.55 * (1 - 0.3 * T);
     ctx.drawImage(this.Rz, 0, 0, W, H);
 
     // Fine grains with short slow-motion streaks.
