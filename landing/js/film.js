@@ -137,7 +137,7 @@ export class Film {
     });
   }
 
-  // 3. The pull-up, seen from behind, against the light.
+  // 3. The pull-up, seen from behind, under the neon.
   pull(ctx, t, time) {
     const pt = this.portrait;
     const J = this.pullPose(t);
@@ -149,7 +149,9 @@ export class Film {
     const g = this.glowCtx();
     drawGym(ctx, g, this.cam, { neon: 1, time, equipment: true });
     this.flushGlow(ctx, 0.72);
-    this.athlete.draw(ctx, this.cam, J, [0, NEON.y, NEON.z], 1);
+    // The chalk cloud of the previous scene gathers into the athlete as this one fades in.
+    const form = smooth(range(t, 0.015, 0.17));
+    this.athlete.draw(ctx, this.cam, J, [0, NEON.y, NEON.z], 1, { time, form });
     this.dust.draw(ctx, this.cam, time, neonBeam, 0.9, P.emberCore, 3);
   }
 
@@ -205,7 +207,7 @@ export class Film {
 
     const camBehind = pos[2] > 0.05;
     if (camBehind) drawRackFront(ctx, this.cam, 1);
-    this.athlete.draw(ctx, this.cam, J, [0, NEON.y, NEON.z], 1);
+    this.athlete.draw(ctx, this.cam, J, [0, NEON.y, NEON.z], 1, { time });
     if (!camBehind) drawRackFront(ctx, this.cam, 1);
     this.dust.draw(ctx, this.cam, time, neonBeam, 0.7, P.emberCore, R);
   }
