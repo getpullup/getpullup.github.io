@@ -296,6 +296,12 @@ a { color: inherit; }
   .foot p { margin-left: 0; }
 }
 
+/* Narrowest phones (320–380 px): the HUD must still fit on one line. */
+@media (max-width: 380px) {
+  .wordmark { font-size: 14px; }
+  .hud nav a { padding: 0 5px; font-size: 8px; letter-spacing: .08em; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .grain, .phone-bob, .scroll-cue i::after { animation: none; }
 }
