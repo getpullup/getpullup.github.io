@@ -2,21 +2,104 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PULL UP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PULL UP – the pull-up counter for iPhone</title>
 <meta name="description" content="PULL UP counts your pull-ups with your iPhone's front camera. Everything stays on your phone.">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Martian+Mono:wdth,wght@75..112.5,300..800&display=swap">
+<link rel="stylesheet" href="landing/landing.css">
 </head>
 <body>
-<main>
-  <a class="brand" href="./">PULL UP</a>
-  <h1>Count your<br><span>pull-ups.</span></h1>
-  <p>PULL UP counts your pull-ups with your iPhone's front camera. Everything stays on your phone.</p>
-  <ul class="links">
-    <li><a href="support/">Support</a></li>
-    <li><a href="privacy/">Privacy</a></li>
-  </ul>
-  <footer>© 2026 Lagoon Studio</footer>
+<a class="skip" href="https://apps.apple.com/app/id6831036230">Download PULL UP on the App Store</a>
+
+<header class="hud">
+  <a class="wordmark" href="#top" data-goto="0">PULL UP</a>
+  <nav aria-label="Story">
+    <a href="#program" data-goto="3.9">Program</a>
+    <a href="#progress" data-goto="6.4">Progress</a>
+    <a href="#download" data-goto="9.6">Download</a>
+  </nav>
+</header>
+
+<div class="reps" aria-hidden="true">
+  <div class="reps-digits">
+    <span class="wheel" data-wheel="tens"><span>0</span><span>1</span><span>2</span><span>3</span></span>
+    <span class="wheel" data-wheel="ones"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span>
+  </div>
+  <div class="reps-meta"><b>Reps</b><span>/ 20</span></div>
+  <div class="reps-gauge"></div>
+</div>
+
+<div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+
+<main id="top">
+  <h1 class="sr-only">PULL UP, the pull-up counter for iPhone</h1>
+  <section class="story">
+    <div class="stage">
+      <canvas class="film" aria-hidden="true"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <h2 class="title t1"><span class="ln"><span><span>One</span></span></span> <span class="ln"><span><span class="hot">bar.</span></span></span></h2>
+      <h2 class="title t2"><span class="ln"><span>No</span></span> <span class="ln"><span class="hot">excuses.</span></span></h2>
+      <h2 class="title t3" id="program"><span class="ln"><span>Every rep</span></span> <span class="ln"><span class="hot">counts.</span></span></h2>
+      <h2 class="title t4" id="progress"><span class="ln"><span>From 0</span></span> <span class="ln"><span>to <span class="hot">20.</span></span></span></h2>
+
+      <div class="showroom" id="download">
+        <div class="phone-float">
+          <div class="phone-bob">
+            <div class="phone" role="img" aria-label="The PULL UP app: your max of 20 pull-ups and the best session of each of the last eight weeks">
+              <div class="phone-screen">
+                <div class="ui" aria-hidden="true">
+                  <div class="ui-status">
+                    <span>9:41</span>
+                    <svg viewBox="0 0 70 13" fill="#fff"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M30 3.2a10 10 0 0 1 13 0l-1.4 1.5a8 8 0 0 0-10.2 0zm2.6 2.8a6 6 0 0 1 7.8 0L39 7.5a4 4 0 0 0-5 0zm2.6 2.8a2 2 0 0 1 2.6 0L36.5 10.4z"/><rect x="47.5" y=".5" width="20" height="12" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="49.5" y="2.5" width="16" height="8" rx="2"/><rect x="68.6" y="4.5" width="1.4" height="4" rx=".7" fill-opacity=".45"/></svg>
+                  </div>
+                  <div class="ui-title">HIS<span style="color:var(--ember)">TORY</span></div>
+                  <div class="ui-label">YOUR MAX</div>
+                  <div class="ui-max" data-count="20">20</div>
+                  <div class="ui-gain">+8 SINCE OCT 19</div>
+                  <div class="ui-chart">
+                    <div class="ui-bar" style="--v:12"><b>12</b><i></i></div>
+                    <div class="ui-bar" style="--v:11"><b>11</b><i></i></div>
+                    <div class="ui-bar" style="--v:13"><b>13</b><i></i></div>
+                    <div class="ui-bar" style="--v:14"><b>14</b><i></i></div>
+                    <div class="ui-bar" style="--v:13"><b>13</b><i></i></div>
+                    <div class="ui-bar" style="--v:16"><b>16</b><i></i></div>
+                    <div class="ui-bar" style="--v:18"><b>18</b><i></i></div>
+                    <div class="ui-bar rec" style="--v:20"><b>20</b><i></i></div>
+                  </div>
+                  <div class="ui-range"><span>OCT 19</span><span>DEC 7</span></div>
+                  <div class="ui-day"><span>FRIDAY, DECEMBER 11</span><b>20</b></div>
+                  <div class="ui-row"><span>7:02 PM · 4:12</span><b>20</b></div>
+                  <div class="ui-row"><span>7:31 AM · 3:48</span><b>17</b></div>
+                  <div class="ui-tabs">
+                    <span><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="13" cy="4" r="2.2"/><path d="M11 7.5h4l2.5 6.5-2 .8-1.8-4.2-1.4 3.4 2.7 3.2V22h-2.2v-5.3l-2.9-3.1-1.6 3.5-4.1 1.2-.6-2.1 3.2-1z"/></svg>WORKOUT</span>
+                    <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M7 13h2M11 13h2M15 13h2M7 16.5h2M11 16.5h2" stroke-linecap="round"/></svg>HISTORY</span>
+                  </div>
+                </div>
+              </div>
+              <div class="island"></div>
+            </div>
+          </div>
+        </div>
+        <a class="cta" href="https://apps.apple.com/app/id6831036230"><span class="cta-mark" aria-hidden="true"></span>Download on the App Store</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <a href="support/">Support</a>
+    <a href="privacy/">Privacy</a>
+    <p>© 2026 Lagoon Studio</p>
+  </footer>
 </main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="landing/js/main.js"></script>
 </body>
 </html>
